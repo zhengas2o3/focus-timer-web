@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>25:00 · Focus</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./">◒ focus<span> / a little time, well spent</span></a><button id="theme-toggle" class="quiet" aria-label="Switch to dark theme">Dark theme</button></header>
+  <main>
+    <section class="timer-card" aria-labelledby="timer-heading">
+      <div class="eyebrow">MAKE ROOM FOR WHAT MATTERS</div>
+      <h1 id="timer-heading">One thing at a time.</h1>
+      <div class="modes" role="group" aria-label="Timer mode">
+        <button id="mode-focus" data-mode="focus" aria-pressed="true">Focus <span id="label-focus">25m</span></button>
+        <button id="mode-short" data-mode="short" aria-pressed="false">Short Break <span id="label-short">5m</span></button>
+        <button id="mode-long" data-mode="long" aria-pressed="false">Long Break <span id="label-long">15m</span></button>
+      </div>
+      <div class="clock">
+        <svg viewBox="0 0 280 280" aria-hidden="true"><circle class="ring-track" cx="140" cy="140" r="126"/><circle id="progress-ring" cx="140" cy="140" r="126"/></svg>
+        <div class="clock-face"><span id="time-display" role="timer" aria-label="Time remaining">25:00</span><span id="timer-status">Ready when you are</span></div>
+      </div>
+      <p id="active-task" class="active-task">A clear mind. A fresh start.</p>
+      <div class="controls"><button id="reset-button" class="quiet">Reset</button><button id="start-button" class="primary">Start focus</button><button id="skip-button" class="quiet">Skip →</button></div>
+      <p class="shortcuts"><kbd>Space</kbd> start / pause <span>·</span> <kbd>R</kbd> reset</p>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="sidebar">
+      <section class="panel" aria-labelledby="tasks-heading"><div class="section-heading"><h2 id="tasks-heading">Your focus queue</h2><span id="task-count" class="badge">0 tasks</span></div><p class="muted">Small steps, meaningful progress.</p>
+        <form id="task-form"><label class="sr-only" for="task-input">New task</label><input id="task-input" maxlength="160" placeholder="What would you like to work on?" required><button class="add-button" aria-label="Add task">+</button></form>
+        <ul id="task-list"></ul><p id="empty-tasks" class="empty">Your next good idea goes here.</p>
+      </section>
+      <section class="panel" aria-labelledby="stats-heading"><h2 id="stats-heading">Time well spent</h2><p class="muted">Your all-time focus, one session at a time.</p><div class="stats"><div><strong id="stat-sessions">0</strong><span>sessions</span></div><div><strong id="stat-minutes">0</strong><span>focus minutes</span></div></div></section>
+      <section class="panel" aria-labelledby="settings-heading"><h2 id="settings-heading">Find your rhythm</h2><form id="settings-form"><div class="duration-fields"><label>Focus<input id="duration-focus" type="number" min="1" max="180" value="25" required></label><label>Short break<input id="duration-short" type="number" min="1" max="180" value="5" required></label><label>Long break<input id="duration-long" type="number" min="1" max="180" value="15" required></label></div><div class="settings-footer"><span class="muted">Minutes · applies on save</span><button class="quiet" type="submit">Save durations</button></div><label class="sound-setting"><input id="sound-toggle" type="checkbox" checked> Gentle completion chime</label></form></section>
+    </aside>
+  </main>
+  <footer>Take a breath. Start where you are. <span>Saved on this device.</span></footer>
+</body>
+</html>
